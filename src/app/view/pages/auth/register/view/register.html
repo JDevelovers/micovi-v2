@@ -1,0 +1,140 @@
+<section class="conten_register" id="conten_register">
+  <mat-card class="card_register" appearance="outlined">
+    <div>
+      <div><h1>Registrate</h1></div>
+      <div><img src="" alt="" srcset="" /></div>
+    </div>
+  </mat-card>
+
+  <mat-card class="card_register" appearance="outlined">
+    <mat-stepper [linear]="true" #stepper>
+      <!-- Paso uno -->
+      <mat-step [stepControl]="firstFormGroup">
+        <form [formGroup]="firstFormGroup">
+          <ng-template matStepLabel>Información general</ng-template>
+          <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input
+              matInput
+              placeholder="Last name, First name"
+              formControlName="firstCtrl"
+              required
+            />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Enter your email</mat-label>
+            <input
+              matInput
+              placeholder="Correo eléctronico"
+              formControlName="email"
+              (blur)="updateErrorMessage()"
+              required
+            />
+            @if (email.invalid) {
+            <mat-error>{{errorMessage()}}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input
+              matInput
+              placeholder="Representante Legal"
+              formControlName="firstCtrl"
+              required
+            />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Caracter</mat-label>
+            <mat-select>
+              <mat-option value="one"></mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Pais</mat-label>
+            <mat-select>
+              <mat-option value="one">First option</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <div>
+            <button matButton matStepperNext>Siguiente</button>
+          </div>
+        </form>
+      </mat-step>
+
+      <!-- Paso dos -->
+      <mat-step [stepControl]="secondFormGroup" label="Datos de contacto">
+        <form [formGroup]="secondFormGroup">
+          <mat-form-field>
+            <mat-label>Address</mat-label>
+            <input
+              matInput
+              formControlName="secondCtrl"
+              placeholder="Ex. 1 Main St, New York, NY"
+              required
+            />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Sede</mat-label>
+            <input
+              matInput
+              placeholder="Last name, First name"
+              formControlName="firstCtrl"
+              required
+            />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Página Web</mat-label>
+            <input
+              matInput
+              placeholder="Página Web"
+              formControlName="firstCtrl"
+              required
+            />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Télefono</mat-label>
+            <input
+              matInput
+              placeholder="Ingresa tu Télefono"
+              formControlName="firstCtrl"
+              required
+            />
+          </mat-form-field>
+
+          <div>
+            <button matButton matStepperPrevious>Back</button>
+            <button matButton matStepperNext>Siguiente</button>
+          </div>
+        </form>
+      </mat-step>
+
+      <!-- Paso tres -->
+      <mat-step>
+        <ng-template matStepLabel>Done</ng-template>
+        <p>You are now done.</p>
+
+        <mat-form-field>
+          <mat-label>Contraseña</mat-label>
+          <input
+            matInput
+            placeholder="Contraseña"
+            formControlName="firstCtrl"
+            required
+          />
+        </mat-form-field>
+
+        <div>
+          <button matButton matStepperPrevious>Back</button>
+          <button matButton (click)="stepper.reset()">Reset</button>
+        </div>
+      </mat-step>
+    </mat-stepper>
+  </mat-card>
+</section>
