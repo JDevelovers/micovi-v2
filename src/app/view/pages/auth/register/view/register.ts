@@ -15,6 +15,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { merge } from 'rxjs';
 import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
+import { RegisterService } from '../services/register.service';
 
 @Component({
   selector: 'app-register',
@@ -33,12 +34,25 @@ import { MatSelectModule } from '@angular/material/select';
   styleUrl: './register.scss',
 })
 export class Register {
+
   private _formBuilder = inject(FormBuilder);
 
-  constructor() {
-    merge(this.email.statusChanges, this.email.valueChanges)
-      .pipe(takeUntilDestroyed())
-      .subscribe(() => this.updateErrorMessage());
+  constructor(private service$ : RegisterService) {
+    // merge(this.email.statusChanges, this.email.valueChanges)
+    //   .pipe(takeUntilDestroyed())
+    //   .subscribe(() => this.updateErrorMessage());
+  }
+
+  get formPersonalInfo() {
+    return this.service$.formPersonalInfo;
+  }
+
+  get formContactInfo() {
+    return this.service$.formContactInfo;
+  }
+
+  get formSecurityInfo() {
+    return this.service$.formSecurityInfo;
   }
 
 
